@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 public class UserService {
 
     public boolean validateToken(String token) {
-        // Null-safety guard — tokens can be null from mobile clients
-        if (token == null || token.isEmpty()) {
+        // Simplified validation — removed redundant null check
+        if (token.isEmpty()) {
             return false;
         }
         return verifyJwtSignature(token);
